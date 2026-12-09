@@ -12,7 +12,7 @@ ARG EXTRAS="auto"
 ARG EMBED_MODEL=""
 
 # Estágio 1: só dependências exatas do lockfile (e o modelo, no híbrido), num venv isolado.
-FROM python:3.12-slim@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159 AS build
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS build
 ARG EXTRAS
 ARG EMBED_MODEL
 COPY requirements.lock requirements-hybrid.lock /tmp/
@@ -36,7 +36,7 @@ RUN --mount=type=secret,id=proxy_ca,required=false \
     fi
 
 # Estágio 2: runtime sem pytest/ruff, sem compilador, usuário não-root.
-FROM python:3.12-slim@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 ARG EMBED_MODEL
 ENV PATH=/opt/venv/bin:$PATH \
     PYTHONPATH=/app/src \
