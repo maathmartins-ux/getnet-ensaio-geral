@@ -12,7 +12,7 @@ dependencies = [
     "pydantic>=2.6",
     "httpx>=0.27",
     "anthropic>=2.3",
-    "mcp==2.3.0",  # servidor MCP em /mcp (a vaga pede MCP); 2.x renomeou FastMCP para MCPServer
+    "mcp==2.4.0",  # servidor MCP em /mcp (a vaga pede MCP); 2.x renomeou FastMCP para MCPServer
     # backend Postgres do store (DATABASE_URL); na imagem padrão para a mesma imagem servir réplicas em vários hosts
     "psycopg[binary]>=3.2",
     # JWT emitido e validado por biblioteca auditada (app/auth.py), não à mão; [crypto] traz EdDSA e RS256. Piso = a
